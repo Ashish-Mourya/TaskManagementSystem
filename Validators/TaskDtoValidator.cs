@@ -19,14 +19,11 @@ namespace TaskManagementSystem.Validators
                 .NotEmpty().WithMessage("Task Status is required.");
 
             RuleFor(x => x.TaskDueDate)
-                .GreaterThanOrEqualTo(DateTime.Today).WithMessage("Due Date cannot be in the past.")
-                .When(x => x.TaskDueDate.HasValue);
+                .NotNull().WithMessage("Please Select Due Date")
+                .GreaterThanOrEqualTo(DateTime.Today).WithMessage("Due Date cannot be in the past.");
 
-            RuleFor(x => x.TaskDescription)
-                .NotEmpty().WithMessage("Description is required.")
-                .MaximumLength(300).WithMessage("Description cannot exceed 300 characters.");
-
-                
+            RuleFor(x => x.CreatedBy)
+                .NotEmpty().WithMessage("Created By is required.");
         }
     }
 }

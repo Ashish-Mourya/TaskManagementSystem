@@ -208,9 +208,9 @@ namespace TaskManagementSystem.Controllers
 
 
         [HttpPost]
-        public IActionResult DeleteConfirmed(int id)
+        public IActionResult DeleteConfirmed(int TaskId)
         {
-            var task = _context.Tasks.Find(id);
+            var task = _context.Tasks.Find(TaskId);
             if (task != null)
             {
                 _context.Tasks.Remove(task);
