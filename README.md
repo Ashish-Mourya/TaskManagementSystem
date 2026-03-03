@@ -91,6 +91,8 @@ TaskManagementSystem/
 ├── DTOs/
 │   ├── TaskDto.cs                    # Data Transfer Object
 │   └── TaskSearchDto.cs             # Search parameters DTO
+├── Validators/
+│   └── TaskDtoValidator.cs           # FluentValidation rules for TaskDto
 ├── Views/
 │   ├── Home/
 │   │   ├── Index.cshtml              # Home page
@@ -173,9 +175,29 @@ Open your browser and navigate to the URL shown in the console (e.g., `http://lo
 | Database   | Microsoft SQL Server Express  |
 | Frontend   | Razor Views + Bootstrap 5     |
 | Icons      | Bootstrap Icons               |
+| Validation | FluentValidation              |
 
 ---
 
-## License
+## 7. Validation Rules (FluentValidation)
 
-This project is for educational and portfolio purposes.
+The system uses **FluentValidation** for robust, decoupled data validation of the `TaskDto`.
+
+**Applied Rules:**
+- **Task Title**: Required, maximum 100 characters.
+- **Task Description**: Required, maximum 300 characters.
+- **Task Status**: Required, must be one of: *Pending*, *In Progress*, or *Completed*.
+- **Task Due Date**: If provided, it cannot be in the past.
+
+- 
+Validation is performed on the server side and errors are displayed directly in the **Create** and **Edit** forms using ASP.NET Core's built-in validation tag helpers.
+
+---
+
+## 8. Assumptions & Limitations
+
+- Single-user environment
+- No authentication or role-based access
+- Hard delete is used instead of soft delete
+
+These were intentionally excluded to keep the focus on MVC, DB design, and CRUD operations.

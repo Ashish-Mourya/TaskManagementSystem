@@ -96,6 +96,11 @@ namespace TaskManagementSystem.Controllers
         [HttpPost]
         public IActionResult Create(TaskDto taskDto)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(taskDto);
+            }
+
             taskDto.CreatedOn = DateTime.Now;
 
             // Map TaskDto to Tasks entity
@@ -148,6 +153,11 @@ namespace TaskManagementSystem.Controllers
             if (id != taskDto.TaskId)
                 return NotFound();
 
+            if (!ModelState.IsValid)
+            {
+                return View(taskDto);
+            }
+
             var existingTask = _context.Tasks.AsNoTracking().FirstOrDefault(t => t.TaskId == id);
             if (existingTask == null)
                 return NotFound();
@@ -197,7 +207,7 @@ namespace TaskManagementSystem.Controllers
         }
 
 
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
         public IActionResult DeleteConfirmed(int id)
         {
             var task = _context.Tasks.Find(id);
