@@ -1,0 +1,70 @@
+@using TaskManagementSystem.DTOs
+@model TaskDto
+
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+<div class="container mt-4">
+    <h2><i class="bi bi-plus-circle"></i> Create New Task</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Create" method="post">
+                <div class="card">
+                    <div class="card-body">
+
+
+                        <div class="mb-3">
+                            <label class="form-label">Title</label>
+                            <input name="TaskTitle" value="@Model.TaskTitle" class="form-control" placeholder="Enter task title" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="TaskDescription" class="form-control" rows="4"
+                                      placeholder="Enter task description (optional)">@Model.TaskDescription</textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Due Date</label>
+                                <input name="TaskDueDate" type="date" class="form-control" value="@(Model.TaskDueDate?.ToString("yyyy-MM-dd"))" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Status</label>
+                                <select name="TaskStatus" class="form-select">
+                                    <option value="Pending" selected="@(Model.TaskStatus == "Pending")">Pending</option>
+                                    <option value="In Progress" selected="@(Model.TaskStatus == "In Progress")">In Progress</option>
+                                    <option value="Completed" selected="@(Model.TaskStatus == "Completed")">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Remarks</label>
+                            <textarea name="TaskRemarks" class="form-control" rows="2"
+                                      placeholder="Any remarks (optional)">@Model.TaskRemarks</textarea>
+                        </div>
+
+                        <hr />
+
+                        <div class="mb-3">
+                            <label class="form-label">Created By</label>
+                            <input name="CreatedBy" value="@Model.CreatedBy" class="form-control" placeholder="Your name" />
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Create Task
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary ms-2">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

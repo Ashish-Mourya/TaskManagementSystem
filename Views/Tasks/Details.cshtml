@@ -1,0 +1,87 @@
+@using TaskManagementSystem.DTOs
+@model TaskDto
+
+@{
+    ViewData["Title"] = "Task Details";
+}
+
+<div class="container mt-4">
+    <h2><i class="bi bi-eye"></i> Task Details</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">@Model.TaskTitle</h4>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th>Title</th>
+                            <td>@Model.TaskTitle</td>
+                        </tr>
+                        <tr>
+                            <th>Description</th>
+                            <td>@(Model.TaskDescription ?? "—")</td>
+                        </tr>
+                        <tr>
+                            <th>Due Date</th>
+                            <td>@(Model.TaskDueDate?.ToString("dd-MMM-yyyy") ?? "—")</td>
+                        </tr>
+                        <tr>
+                            <th>Status</th>
+                            <td>
+                                @{
+                                    var badgeClass = Model.TaskStatus switch
+                                    {
+                                        "Completed" => "bg-success",
+                                        "In Progress" => "bg-primary",
+                                        _ => "bg-secondary"
+                                    };
+                                }
+                                <span class="badge @badgeClass">@Model.TaskStatus</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Remarks</th>
+                            <td>@(Model.TaskRemarks ?? "—")</td>
+                        </tr>
+                    </table>
+
+                    <h5 class="mt-4">Audit Information</h5>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th style="width:200px;">Created By</th>
+                            <td>@(Model.CreatedBy ?? "—")</td>
+                        </tr>
+                        <tr>
+                            <th>Created On</th>
+                            <td>@(Model.CreatedOn?.ToString("dd-MMM-yyyy hh:mm tt") ?? "—")</td>
+                        </tr>
+                        <tr>
+                            <th>Updated By</th>
+                            <td>@(Model.UpdatedBy ?? "—")</td>
+                        </tr>
+                        <tr>
+                            <th>Updated On</th>
+                            <td>@(Model.UpdatedOn?.ToString("dd-MMM-yyyy hh:mm tt") ?? "—")</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@Model.TaskId" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Edit
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.TaskId" class="btn btn-danger ms-2">
+                        <i class="bi bi-trash"></i> Delete
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary ms-2">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

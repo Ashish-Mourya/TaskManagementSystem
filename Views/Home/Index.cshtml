@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-4">
+    <div class="text-center">
+        <h1 class="display-4"><i class="bi bi-check2-square"></i> Welcome to Task Management System</h1>
+        <p class="lead mt-3">Organize, Track, and Manage your Tasks Efficiently.</p>
+        <hr />
+        <a asp-controller="Tasks" asp-action="Index" class="btn btn-primary btn-lg mt-3">
+            <i class="bi bi-list-task"></i> View Tasks
+        </a>
+        <a asp-controller="Tasks" asp-action="Create" class="btn btn-success btn-lg mt-3 ms-2">
+            <i class="bi bi-plus-circle"></i> Create New Task
+        </a>
+    </div>
+</div>
